@@ -100,6 +100,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .cat span b{font-family:'Alexandria';font-size:17px;font-weight:600}
 .cat span i{font-style:normal;font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.2em;opacity:.8}
 
+/* one photographic grade across the store so loud stock backdrops sit inside the palette */
+.pcard-img img,.cat img,.gal-main img,.gal-thumbs img,.hero-media>img,.line img,.hero-tag img{filter:saturate(.34) contrast(1.06) brightness(1.03)}
+.pcard-img::after,.cat::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(27,54,245,.10),rgba(244,243,238,.12));mix-blend-mode:multiply;z-index:1}
+.cat::before{z-index:1}
+.pcard-badge,.pcard-add{position:absolute;z-index:2}
+.cat span{z-index:3}
+
 /* product cards */
 .grid{display:grid;gap:clamp(14px,2vw,26px)}
 .grid-3{grid-template-columns:repeat(3,1fr)}
@@ -128,11 +135,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .why{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,64px);align-items:start}
 .why-copy{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .why-list{display:flex;flex-direction:column;gap:0}
-.why-list li{padding-block:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;gap:14px}
+.why-list li{padding-block:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.why-list li>div{min-width:0}
 .why-list li:last-child{border-bottom:1px solid var(--line)}
 .why-list h3{font-size:17px;margin-bottom:6px}
 .why-list p{font-size:14px;color:var(--ink-soft);line-height:1.8}
-.why-list .mono{color:var(--cobalt);padding-top:3px}
+.why-list .mono{color:var(--cobalt);padding-top:3px;font-size:10px}
 
 /* footer */
 .ft{background:var(--ink);color:#E8E6DE;padding-block:clamp(36px,5vw,64px) 22px}
