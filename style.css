@@ -283,3 +283,15 @@ select.sel{border:1px solid var(--line);background:transparent;padding:11px 12px
 #toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);padding:12px 20px;font-size:13px;z-index:200;opacity:0;transform:translateY(12px);transition:.3s var(--ease);pointer-events:none}
 #toast.on{opacity:1;transform:none}
 .hdr.stuck{box-shadow:0 12px 30px -26px rgba(0,0,0,.6)}
+
+/* ---- price filter + phone-keyboard fixes ---- */
+.price-row{display:flex;align-items:center;gap:14px;padding-block:0 18px;flex-wrap:wrap}
+.price-row .mono{font-size:11px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.price-row input[type=range]{flex:1 1 160px;min-width:140px;accent-color:var(--ink);height:24px}
+.price-row output{font-size:12px;min-width:72px;text-align:end;color:var(--ink-soft)}
+/* iOS zooms the page when a control under 16px takes focus, which is the jump you feel on a phone keyboard */
+#search,.sel,.price-row input[type=range],.field input{font-size:16px}
+@media (max-width:520px){
+  .price-row{gap:10px}
+  .price-row output{min-width:62px}
+}
